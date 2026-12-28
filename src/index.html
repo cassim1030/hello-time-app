@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hello — 目前時間測試應用</title>
+    <meta
+      name="description"
+      content="在 Antigravity Remote 雲端環境建置與驗證的最小單頁靜態測試應用，顯示 Hello 與即時時間。"
+    />
+    <meta name="theme-color" content="#f5f3ee" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#161614" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="viewport" aria-label="Hello 與目前時間">
+      <article class="time-sheet">
+        <header class="sheet-header">
+          <h1 class="greeting" id="greeting-title">Hello</h1>
+          <p class="subtitle">Antigravity Remote 最小靜態測試應用</p>
+        </header>
+
+        <section class="clock-stage" aria-live="off">
+          <div class="clock-row">
+            <time class="clock-readout" id="clock-time" datetime="">--:--:--</time>
+            <p class="clock-period" id="clock-period" hidden></p>
+          </div>
+          <p class="clock-date" id="clock-date">載入日期中…</p>
+        </section>
+
+        <div class="divider" role="presentation"></div>
+
+        <section class="controls" aria-label="時間顯示設定">
+          <div class="control-group" role="group" aria-label="時區選擇">
+            <button
+              type="button"
+              class="seg-btn"
+              id="tz-taipei"
+              data-tz="Asia/Taipei"
+              aria-pressed="true"
+            >
+              台北
+            </button>
+            <button
+              type="button"
+              class="seg-btn"
+              id="tz-local"
+              data-tz="local"
+              aria-pressed="false"
+            >
+              本機
+            </button>
+            <button
+              type="button"
+              class="seg-btn"
+              id="tz-utc"
+              data-tz="UTC"
+              aria-pressed="false"
+            >
+              UTC
+            </button>
+          </div>
+
+          <button
+            type="button"
+            class="toggle-btn"
+            id="format-toggle"
+            aria-pressed="false"
+          >
+            24 小時制
+          </button>
+        </section>
+
+        <footer class="sheet-footer">
+          <dl class="meta-list">
+            <div class="meta-item">
+              <dt>時區</dt>
+              <dd id="meta-zone">Asia/Taipei</dd>
+            </div>
+            <div class="meta-item">
+              <dt>建置時間</dt>
+              <dd id="meta-build">__BUILD_TIME__</dd>
+            </div>
+          </dl>
+        </footer>
+      </article>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
